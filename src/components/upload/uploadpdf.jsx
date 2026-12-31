@@ -14,7 +14,7 @@ const formatFileSize = (bytes) => {
 
 const Uploadpdf = () => {
 
-  const [clearChat, setClearChat] = useState(0);
+  const [clearChat, setClearChat] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [status, setStatus] = useState("idle"); // "idle" | "uploading" | "success" | "error"
   const [message, setMessage] = useState("");
@@ -160,7 +160,7 @@ const Uploadpdf = () => {
 
       {/* Main chat area */}
       <main className="min-w-0 flex-1">
-        <Chatbox clearChat={clearChat} setClearChat={setClearChat} />
+       <Chatbox key={clearChat} />
       </main>
     </div>
   );

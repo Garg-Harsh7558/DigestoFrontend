@@ -5,17 +5,13 @@ import remarkGfm from "remark-gfm";
 
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
 
-const Chatbox = ({clearChat, setClearChat}) => {
- const [messages, setMessages] = useState([["system", "Hidden system instruction — this should not render."],]);
+const Chatbox = () => {
+ const [messages, setMessages] = useState([["ai", "Hello there!\n\nUpload your PDF and start a session.\n\nIf uploaded, you can continue texting."]]);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
-  useEffect(() => {
-    if (clearChat) {
-      setMessages([["ai", "Hello there!\n\nUpload your PDF and start a session."]]);
-      setClearChat(0);
-    }
-  }, [clearChat, setClearChat]);
+
+  
 useEffect(() => {
   bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
 }, [messages, loading]);
@@ -33,9 +29,7 @@ useEffect(() => {
         question: trimmed,
       });
 
-      // Use console.log(response.data) to confirm the exact shape FastAPI returns
       setMessages(response.data.chat_history);
-      console.log(response)
     } catch (error) {
       console.error("Failed to fetch response:", error);
     } finally {
@@ -62,11 +56,11 @@ useEffect(() => {
           if (role === "ai" || role === "assistant") {
             return (
               <div
-                key={index}
-                className="prose prose-invert max-w-3xl rounded-2xl bg-gray-800 p-4 text-base text-amber-50"
-              >
-                <Markdown remarkPlugins={[remarkGfm]}>{data}</Markdown>
-              </div>
+  key={index}
+  className="prose prose-invert max-w-3xl rounded-2xl bg-gray-800  p-4 text-base leading-normal text-amber-50 prose-p:my-4 prose-li:my-2"
+>
+  <Markdown remarkPlugins={[remarkGfm]}>{data}</Markdown>
+</div>
             );
           }
 
