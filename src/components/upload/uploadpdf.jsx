@@ -1,7 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 import pdficon from "../../assets/pdficon.svg";
-import Chatbox from "./Chatbox";
+import Chatbox from "./Chatbox.jsx";
+import Clearchat from "./clearChat";
 
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
 
@@ -12,6 +13,8 @@ const formatFileSize = (bytes) => {
 };
 
 const Uploadpdf = () => {
+
+  const [clearChat, setClearChat] = useState(0);
   const [selectedFile, setSelectedFile] = useState(null);
   const [status, setStatus] = useState("idle"); // "idle" | "uploading" | "success" | "error"
   const [message, setMessage] = useState("");
@@ -55,7 +58,7 @@ const Uploadpdf = () => {
       setMessage(
         typeof serverDetail === "string"
           ? serverDetail
-          : "Upload failed. Check your backend and try again."
+          : "Upload failed. Check your backend and try again.",
       );
     }
   };
@@ -94,8 +97,8 @@ const Uploadpdf = () => {
                 {isUploading
                   ? "Uploading PDF..."
                   : selectedFile
-                  ? "Replace PDF"
-                  : "Click to upload a PDF"}
+                    ? "Replace PDF"
+                    : "Click to upload a PDF"}
               </p>
               <p className="text-xs text-cyan-200/70">PDF files only</p>
             </div>
@@ -132,8 +135,8 @@ const Uploadpdf = () => {
                 status === "success"
                   ? "border-emerald-700/60 bg-emerald-950/60 text-emerald-300"
                   : status === "error"
-                  ? "border-rose-700/60 bg-rose-950/60 text-rose-300"
-                  : "border-cyan-700/60 bg-cyan-900/40 text-cyan-200"
+                    ? "border-rose-700/60 bg-rose-950/60 text-rose-300"
+                    : "border-cyan-700/60 bg-cyan-900/40 text-cyan-200"
               }`}
             >
               {message}
@@ -150,11 +153,14 @@ const Uploadpdf = () => {
             </button>
           )}
         </div>
+        {/* Clear chat directly below the card */}
+       
+          <div className="clearchat"><Clearchat setClearChat={setClearChat} /></div>
       </aside>
 
       {/* Main chat area */}
       <main className="min-w-0 flex-1">
-        <Chatbox />
+        <Chatbox clearChat={clearChat} setClearChat={setClearChat} />
       </main>
     </div>
   );
