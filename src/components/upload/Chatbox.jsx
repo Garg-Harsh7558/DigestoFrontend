@@ -6,25 +6,7 @@ import remarkGfm from "remark-gfm";
 const BACKEND_URI = import.meta.env.VITE_BACKEND_URI;
 
 const Chatbox = ({clearChat, setClearChat}) => {
- const [messages, setMessages] = useState([["system", "Hidden system instruction — this should not render."],
-  ["human", "Summarize the main sections of this PDF."],
-  [
-    "ai",
-    "## PDF Summary\n\nHere are the key takeaways:\n\n- **Goal:** Build a PDF Q&A chat app.\n- **Stack:** React, Tailwind CSS, and FastAPI.\n- **Formatting:** Headings, bullets, and tables should look styled.\n\n| Phase | Duration | Status |\n| --- | --- | --- |\n| Setup | 1 week | Done |\n| Chat UI | 1 week | In Progress |",
-  ],
-  ["human", "Show me an example request payload."],
-  [
-    "assistant",
-    "Send a JSON body with `question`:\n\n```json\n{\n  \"question\": \"What is the deadline?\"\n}\n```",
-  ],
-  [
-    "human",
-    "This is a longer user message to verify text wrapping, max-w-3xl sizing, and right-side alignment without pushing against the bottom input bar.",
-  ],
-  [
-    "ai",
-    "Checklist for your UI:\n\n1. **System tuple** is hidden.\n2. **Human bubbles** sit on the right.\n3. **Both `\"ai\"` and `\"assistant\"`** render Markdown cleanly.",
-  ],]);
+ const [messages, setMessages] = useState([["system", "Hidden system instruction — this should not render."],]);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
