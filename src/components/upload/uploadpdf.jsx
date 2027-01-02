@@ -72,95 +72,122 @@ const Uploadpdf = () => {
   const isUploading = status === "uploading";
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-gray-950">
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-slate-950 text-slate-100 md:flex-row">
       {/* Sidebar */}
-      <aside className="flex w-72 shrink-0 flex-col border-r border-gray-800 p-4">
-        <div className="space-y-4 rounded-2xl border border-blue-600 bg-cyan-950 p-5 shadow-xl shadow-amber-400/30">
-          <label
-            htmlFor="fileupload"
-            className={`group flex min-h-48 w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-6 text-center transition-all duration-200 ${
-              isUploading
-                ? "cursor-not-allowed border-cyan-600 bg-cyan-900/20 opacity-75"
-                : "cursor-pointer border-cyan-700 bg-cyan-900/30 hover:border-amber-400 hover:bg-cyan-900/60"
-            }`}
-          >
-            <img
-              src={pdficon}
-              alt="PDF icon"
-              className={`h-12 w-12 transition-transform duration-200 ${
-                isUploading ? "animate-pulse" : "group-hover:scale-110"
-              }`}
-            />
-
-            <div className="space-y-1">
-              <p className="text-base font-semibold text-amber-400 group-hover:text-amber-300">
-                {isUploading
-                  ? "Uploading PDF..."
-                  : selectedFile
-                    ? "Replace PDF"
-                    : "Click to upload a PDF"}
-              </p>
-              <p className="text-xs text-cyan-200/70">PDF files only</p>
+      <aside className="flex w-full shrink-0 flex-col justify-between border-b border-slate-800/80 bg-slate-900/60 p-4 md:w-80 md:border-r md:border-b-0">
+        <div className="space-y-4">
+          {/* Brand header */}
+          <div className="flex items-center gap-2.5 px-1">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 ring-1 ring-amber-400/30">
+              <img src={pdficon} alt="PDF Digester" className="h-5 w-5" />
             </div>
+            <div>
+              <h1 className="text-sm font-semibold tracking-tight text-white">
+                PDF Digester
+              </h1>
+              <p className="text-[11px] text-slate-400">
+                Upload &amp; query your documents
+              </p>
+            </div>
+          </div>
 
-            <input
-              id="fileupload"
-              className="hidden"
-              type="file"
-              accept="application/pdf"
-              disabled={isUploading}
-              onChange={handleFileChange}
-            />
-          </label>
-
-          {/* Selected file info */}
-          {selectedFile && (
-            <div className="min-w-0 rounded-lg border border-cyan-800 bg-cyan-900/40 px-3 py-2">
-              <p
-                className="truncate text-sm font-medium text-amber-50"
-                title={selectedFile.name}
+          {/* Upload Card */}
+          <div className="space-y-3.5 rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-lg shadow-black/25">
+            <label
+              htmlFor="fileupload"
+              className={`group flex min-h-44 w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-5 text-center transition-all duration-200 ${
+                isUploading
+                  ? "cursor-not-allowed border-cyan-500/40 bg-cyan-950/20 opacity-75"
+                  : "cursor-pointer border-slate-700 bg-slate-950/50 hover:border-amber-400/70 hover:bg-slate-800/60"
+              }`}
+            >
+              <div
+                className={`flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/90 ring-1 ring-slate-700 transition-transform duration-200 ${
+                  isUploading
+                    ? "animate-pulse ring-cyan-500/40"
+                    : "group-hover:scale-105 group-hover:ring-amber-400/40"
+                }`}
               >
-                {selectedFile.name}
-              </p>
-              <p className="text-xs text-cyan-300/80">
-                {formatFileSize(selectedFile.size)}
-              </p>
-            </div>
-          )}
+                <img src={pdficon} alt="PDF icon" className="h-7 w-7" />
+              </div>
 
-          {/* Status / error feedback */}
-          {message && (
-            <p
-              className={`rounded-lg border px-3 py-2 text-xs ${
-                status === "success"
-                  ? "border-emerald-700/60 bg-emerald-950/60 text-emerald-300"
-                  : status === "error"
-                    ? "border-rose-700/60 bg-rose-950/60 text-rose-300"
-                    : "border-cyan-700/60 bg-cyan-900/40 text-cyan-200"
-              }`}
-            >
-              {message}
-            </p>
-          )}
+              <div className="space-y-1">
+                <p className="text-sm font-semibold text-amber-400 transition group-hover:text-amber-300">
+                  {isUploading
+                    ? "Uploading PDF..."
+                    : selectedFile
+                      ? "Replace PDF"
+                      : "Click to upload a PDF"}
+                </p>
+                <p className="text-xs text-slate-400">PDF files only</p>
+              </div>
 
-          {status === "error" && selectedFile && (
-            <button
-              type="button"
-              onClick={() => uploadFile(selectedFile)}
-              className="w-full rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-black transition hover:bg-amber-400"
-            >
-              Retry upload
-            </button>
-          )}
+              <input
+                id="fileupload"
+                className="hidden"
+                type="file"
+                accept="application/pdf"
+                disabled={isUploading}
+                onChange={handleFileChange}
+              />
+            </label>
+
+            {/* Selected file info */}
+            {selectedFile && (
+              <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+                  <img src={pdficon} alt="" className="h-4 w-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p
+                    className="truncate text-xs font-medium text-slate-100"
+                    title={selectedFile.name}
+                  >
+                    {selectedFile.name}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    {formatFileSize(selectedFile.size)}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Status / error feedback */}
+            {message && (
+              <p
+                className={`rounded-xl border px-3 py-2 text-xs leading-relaxed ${
+                  status === "success"
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                    : status === "error"
+                      ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                      : "border-cyan-500/30 bg-cyan-500/10 text-cyan-200"
+                }`}
+              >
+                {message}
+              </p>
+            )}
+
+            {status === "error" && selectedFile && (
+              <button
+                type="button"
+                onClick={() => uploadFile(selectedFile)}
+                className="w-full cursor-pointer rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-amber-400"
+              >
+                Retry upload
+              </button>
+            )}
+          </div>
         </div>
-        {/* Clear chat directly below the card */}
-       
-          <div className="clearchat"><Clearchat setClearChat={setClearChat} /></div>
+
+        {/* Clear chat directly below */}
+        <div className="clearchat mt-4">
+          <Clearchat setClearChat={setClearChat} />
+        </div>
       </aside>
 
       {/* Main chat area */}
-      <main className="min-w-0 flex-1">
-       <Chatbox key={clearChat} />
+      <main className="min-h-0 min-w-0 flex-1">
+        <Chatbox key={clearChat} />
       </main>
     </div>
   );

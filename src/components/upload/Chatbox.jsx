@@ -38,60 +38,98 @@ useEffect(() => {
   };
 
   return (
-    <div className="flex h-screen w-full flex-col border-2 border-black bg-gray-500 text-amber-50">
+    <div className="flex h-full w-full flex-col bg-slate-950 text-slate-100">
+      {/* Top Bar */}
+      <div className="flex h-13 shrink-0 items-center justify-between border-b border-slate-800/80 bg-slate-900/40 px-5">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="text-sm font-medium text-slate-200">Document Q&amp;A</span>
+        </div>
+        <span className="text-xs text-slate-400">
+          Ask questions grounded in your uploaded PDF
+        </span>
+      </div>
+
       {/* Chat history */}
-      <div className="flex-1 space-y-4 overflow-y-auto p-4">
-        {messages.map(([role, data], index) => {
-          if (role === "human") {
-            return (
-              <div
-                key={index}
-                className="ml-auto w-fit max-w-3xl rounded-2xl bg-cyan-800 p-4 text-base text-white"
-              >
-                {data}
+      <div className="custom-scrollbar flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+        <div className="mx-auto max-w-3xl space-y-5">
+          {messages.map(([role, data], index) => {
+            if (role === "human") {
+              return (
+                <div key={index} className="animate-msg flex justify-end">
+                  <div className="max-w-[82%] rounded-2xl rounded-tr-sm bg-cyan-700 px-4 py-3 text-[15px] leading-relaxed text-white shadow-sm">
+                    {data}
+                  </div>
+                </div>
+              );
+            }
+
+            if (role === "ai" || role === "assistant") {
+              return (
+                <div key={index} className="animate-msg flex items-start gap-3">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-xs font-bold text-amber-400 ring-1 ring-amber-400/30">
+                    AI
+                  </div>
+                  <div className="markdown-body min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-slate-800 bg-slate-900/90 px-4 py-3.5 shadow-sm">
+                    <Markdown remarkPlugins={[remarkGfm]}>{data}</Markdown>
+                  </div>
+                </div>
+              );
+            }
+
+            return null;
+          })}
+
+          {loading && (
+            <div className="animate-msg flex items-start gap-3">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-xs font-bold text-amber-400 ring-1 ring-amber-400/30">
+                AI
               </div>
-            );
-          }
-
-          if (role === "ai" || role === "assistant") {
-            return (
-              <div
-  key={index}
-  className="prose prose-invert max-w-3xl rounded-2xl bg-gray-800  p-4 text-base leading-normal text-amber-50 prose-p:my-4 prose-li:my-2"
->
-  <Markdown remarkPlugins={[remarkGfm]}>{data}</Markdown>
-</div>
-            );
-          }
-
-          return null;
-        })}
-
-        {loading && (
-          <div className="w-fit rounded-2xl bg-gray-800 px-4 py-3 text-sm text-cyan-300">
-            Thinking...
-          </div>
-        )}
-        <div ref={bottomRef} />
+              <div className="inline-flex items-center gap-2.5 rounded-2xl rounded-tl-sm border border-slate-800 bg-slate-900 px-4 py-3 text-sm text-cyan-300">
+                <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400" />
+                <span>Thinking...</span>
+              </div>
+            </div>
+          )}
+          <div ref={bottomRef} />
+        </div>
       </div>
 
       {/* Bottom Bar Wrapper */}
-      <form onSubmit={get_response} className="flex items-center gap-3 p-3">
-        <input
-          className="flex-1 rounded-2xl bg-gray-800 px-4 py-2 text-lg text-white outline-none"
-          type="text"
-          placeholder="Ask relative context"
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-        />
-        <button
-          type="submit"
-          disabled={loading || !question.trim()}
-          className="rounded-2xl bg-amber-500 px-6 py-2 text-lg font-semibold text-black hover:bg-amber-400 disabled:opacity-50"
+      <div className="border-t border-slate-800/80 bg-slate-900/40 px-4 py-3 sm:px-6">
+        <form
+          onSubmit={get_response}
+          className="mx-auto flex max-w-3xl items-center gap-2.5 rounded-2xl border border-slate-800 bg-slate-900 p-2 shadow-inner focus-within:border-amber-400/60 focus-within:ring-1 focus-within:ring-amber-400/30"
         >
-          Ask
-        </button>
-      </form>
+          <input
+            className="flex-1 bg-transparent px-3 py-1.5 text-sm text-white placeholder:text-slate-500 outline-none sm:text-base"
+            type="text"
+            placeholder="Ask a question about your PDF..."
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+          />
+          <button
+            type="submit"
+            disabled={loading || !question.trim()}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span>Ask</span>
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+      </div>
     </div>
   );
 };
